@@ -6,15 +6,46 @@
 
 ## Install
 
-Clone the skill into your Claude Code skills directory:
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
+
+### One command, any agent (recommended)
+
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
 
 ```bash
-git clone https://github.com/adityamparikh/jspecify.git ~/.claude/skills/jspecify
+npx skills add adityamparikh/jspecify -g
 ```
 
-Claude Code will pick the skill up automatically on the next session. The skill activates when you say things like "onboard to JSpecify", "set up NullAway", or "migrate nullability annotations" in a Java/Kotlin project.
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
 
-> Version numbers in the snippets below are illustrative — always verify the latest releases against the upstream sources listed in [CLAUDE.md](CLAUDE.md).
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/jspecify ~/.agents/skills/jspecify
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/jspecify ~/.claude/skills/jspecify
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/jspecify ~/.kiro/skills/jspecify
+```
+
+For a single project, clone into the project's `.agents/skills/jspecify` folder (or `.claude/skills/jspecify` for Claude Code). Update with `git -C ~/.agents/skills/jspecify pull`. Keep the folder named `jspecify`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/jspecify
+/plugin install jspecify@jspecify
+```
+
+Installed as a plugin, the skill is namespaced as `/jspecify:jspecify`.
 
 ## Core Annotations
 
